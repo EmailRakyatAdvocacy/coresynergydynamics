@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme") || "light";
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>GDPMD Consultancy — Good Distribution Practice for Medical Devices | CORESYNERGY DYNAMIC SDN. BHD.</title>
+  <meta name="description" content="GDPMD consultancy in Malaysia for medical device importers, authorized representatives, and distributors—covering MDA Act 737 compliance, storage, traceability, calibration, and audit readiness.">
+  <link rel="icon" type="image/webp" href="assets/CoreSynergyDynamic(logo).webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left">
+          <span class="utility-dot" aria-hidden="true"></span>
+          <span data-i18n="utility.badge">HRD Corp Registered Training Provider • Kuala Lumpur, Malaysia</span>
+        </div>
+        <div class="utility-right">
+          <a class="utility-link utility-contact-hide" href="tel:+60327894500" data-i18n="utility.phone">+60 3-2789 4500</a>
+          <a class="utility-link utility-contact-hide" href="mailto:enquiry@coresynergy.com.my" data-i18n="utility.email">enquiry@coresynergy.com.my</a>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          </div>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-pressed="false" aria-label="Toggle color theme">
+            <span class="theme-icon-light" aria-hidden="true">☀</span>
+            <span class="theme-icon-dark" aria-hidden="true">☾</span>
+            <span class="theme-btn-label" data-i18n="utility.themeLight">Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link" aria-label="CORESYNERGY DYNAMIC SDN. BHD. Home">
+        <span class="brand-emblem-frame">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Emblem" width="46" height="46">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CORE<span>SYNERGY</span></span>
+          <span class="brand-sub">DYNAMIC SDN. BHD.</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="services.html" class="nav-link" data-i18n="nav.services">Our Services</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="bulletin.html" class="nav-link" data-i18n="nav.bulletin">Bulletin Update</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html#corporate-enquiry-form" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Fill Out Inquiry Form</a>
+        <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <!-- Hero Banner -->
+    <section class="page-banner" aria-labelledby="gdpmd-banner-heading">
+      <div class="page-banner-bg" aria-hidden="true">
+        <img src="assets/consultancy-gdpmd.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="container page-banner-inner">
+        <div>
+          <nav class="consult-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="consultancy.html">Consultancy</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">GDPMD</span>
+          </nav>
+          <span class="hero-eyebrow">MEDICAL DEVICE AUTHORITY (MDA) COMPLIANCE</span>
+          <h1 id="gdpmd-banner-heading">GDPMD Consultancy</h1>
+          <p>Good Distribution Practice for Medical Devices (GDPMD) guarantees the safety, performance, and quality of medical devices across every stage of handling, distribution, installation, and after-sales service in Malaysia.</p>
+        </div>
+        <div class="banner-emblem-card">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Emblem" width="52" height="52">
+          <div>
+            <strong style="display:block;color:#ffffff;font-size:0.9rem;">MDA ACT 737 READY</strong>
+            <span style="font-size:0.78rem;color:#d8d2e2;">CAB Audit &amp; Establishment License</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultancy Sub-Navigation -->
+    <div class="consult-subnav-bar">
+      <div class="container">
+        <nav class="consult-subnav-pills" aria-label="Consultancy disciplines">
+          <a href="consultancy.html" class="consult-subnav-pill">All Consultancy</a>
+          <a href="consultancy-iso.html" class="consult-subnav-pill">1. ISO Management System</a>
+          <a href="consultancy-gdpmd.html" class="consult-subnav-pill" aria-current="page">2. GDPMD</a>
+          <a href="consultancy-smeta.html" class="consult-subnav-pill">3. SMETA (SEDEX)</a>
+          <a href="consultancy-corporate.html" class="consult-subnav-pill">4. Corporate Branding &amp; Business Strategy</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Editorial Overview -->
+    <section class="consult-split-band" aria-labelledby="gdpmd-overview-heading">
+      <div class="container">
+        <div class="consult-split-grid">
+          <div class="consult-split-copy reveal-left">
+            <span class="eyebrow">WHY GDPMD MATTERS</span>
+            <h2 id="gdpmd-overview-heading">Mandatory Quality Assurance for Malaysia’s Medical Device Supply Chain</h2>
+            <p>
+              Under Malaysia’s Medical Device Act 2012 (Act 737), establishments acting as Authorized Representatives, Importers, or Distributors of medical devices must obtain GDPMD certification through an accredited Conformity Assessment Body (CAB) to apply for and maintain their MDA Establishment License.
+            </p>
+            <p>
+              CORESYNERGY DYNAMIC SDN. BHD. helps you design practical GDPMD procedures, warehouse controls, traceability logs, and post-market vigilance systems so your team passes CAB certification smoothly without operational bottlenecks.
+            </p>
+            <div class="consult-split-actions">
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20GDPMD#corporate-enquiry-form" class="btn btn-primary">Request GDPMD Consultation</a>
+            </div>
+          </div>
+          <div class="consult-media-card reveal-right">
+            <img src="assets/consultancy-gdpmd.jpg" alt="Medical device ultrasound probe clinical quality assurance under GDPMD standards" width="1200" height="750" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key GDPMD Compliance Coverage -->
+    <section class="section section-alt" aria-labelledby="gdpmd-scope-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">END-TO-END REGULATORY SCOPE</span>
+          <h2 id="gdpmd-scope-heading" class="section-title">What Our GDPMD Consultancy Covers</h2>
+          <p class="section-desc">Complete quality system documentation and operational controls tailored to your medical device risk class and distribution model.</p>
+        </div>
+
+        <div class="consult-std-grid consult-std-grid--2col">
+          <article class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </span>
+              <span class="pillar-code">STORAGE &amp; LOGISTICS</span>
+            </div>
+            <h3>Storage, Transportation &amp; Cold-Chain Control</h3>
+            <p>Maintain device integrity from receiving bay to hospital delivery with validated environmental monitoring and segregation controls.</p>
+            <ul class="check-list">
+              <li>Temperature, humidity &amp; warehouse zoning SOPs</li>
+              <li>Receiving inspection, FEFO/FIFO stock rotation &amp; quarantine zones</li>
+              <li>Transportation, delivery verification &amp; third-party logistics (3PL) controls</li>
+            </ul>
+          </article>
+
+          <article class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <span class="pillar-code">TRACEABILITY &amp; RECORDS</span>
+            </div>
+            <h3>Documentation, Tracking &amp; Product Sourcing</h3>
+            <p>Ensure full lot/serial traceability and regulatory record-keeping to support rapid field safety corrective actions (FSCA) and recalls.</p>
+            <ul class="check-list">
+              <li>Product sourcing, supplier qualification &amp; incoming verification</li>
+              <li>Distribution records, lot/batch tracking &amp; retention schedules</li>
+              <li>Mandatory Problem Reporting (MPR), complaint handling &amp; recall drills</li>
+            </ul>
+          </article>
+
+          <article class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">TECHNICAL SERVICE</span>
+            </div>
+            <h3>Installation, Commissioning &amp; Calibration</h3>
+            <p>Standardize technical field activities for active and diagnostic medical devices in line with manufacturer specifications.</p>
+            <ul class="check-list">
+              <li>Installation, testing &amp; commissioning checklists</li>
+              <li>Equipment calibration traceability &amp; preventive maintenance schedules</li>
+              <li>After-sales service, repair records &amp; technician competency matrices</li>
+            </ul>
+          </article>
+
+          <article class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">GOVERNANCE &amp; AUDIT</span>
+            </div>
+            <h3>Management Review &amp; CAB Audit Readiness</h3>
+            <p>Prepare your organization for smooth initial certification and annual surveillance audits by MDA-registered Conformity Assessment Bodies.</p>
+            <ul class="check-list">
+              <li>Quality Manual &amp; GDPMD regulatory compliance matrix</li>
+              <li>Internal audit execution &amp; non-conformity (CAPA) closure</li>
+              <li>Full Stage 1 &amp; Stage 2 CAB audit accompaniment</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Needs GDPMD -->
+    <section class="section" aria-labelledby="gdpmd-who-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">WHO NEEDS GDPMD CERTIFICATION</span>
+          <h2 id="gdpmd-who-heading" class="section-title">Designed for Malaysia’s Medical Device Establishments</h2>
+        </div>
+
+        <div class="consult-highlight-strip reveal-up">
+          <div class="consult-highlight-item">
+            <strong>Authorized Representatives</strong>
+            <span>Local entities representing foreign medical device manufacturers for MDA registration and post-market duties.</span>
+          </div>
+          <div class="consult-highlight-item">
+            <strong>Medical Device Importers</strong>
+            <span>Companies importing diagnostic, surgical, or healthcare devices into Malaysia requiring Establishment Licenses.</span>
+          </div>
+          <div class="consult-highlight-item">
+            <strong>Distributors &amp; Wholesalers</strong>
+            <span>Supply chain partners storing, selling, delivering, or servicing medical devices to hospitals and clinics.</span>
+          </div>
+          <div class="consult-highlight-item">
+            <strong>Healthcare 3PL Warehouses</strong>
+            <span>Contracted logistics and storage facilities handling temperature-sensitive medical devices and consumables.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Phase PDCA Consultancy Methodology -->
+    <section class="section section-alt" aria-labelledby="gdpmd-pdca-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">OUR CONSULTANCY METHODOLOGY</span>
+          <h2 id="gdpmd-pdca-heading" class="section-title">The 4-Phase PDCA Consultancy Framework</h2>
+          <p class="section-desc">Structured from baseline GDPMD gap assessment to CAB certification sign-off.</p>
+        </div>
+
+        <div id="home-pdca-grid" class="pdca-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner-shell reveal-up">
+          <div>
+            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:0.5rem;">Need GDPMD Certification for Your Establishment License?</h2>
+            <p style="color:var(--text-muted);">Contact our GDPMD consultants for a clear roadmap, timeline, and tailored quotation within 4 business hours.</p>
+          </div>
+          <div>
+            <a href="contact.html?course=Consultancy%20%E2%80%94%20GDPMD#corporate-enquiry-form" class="btn btn-primary">Request GDPMD Proposal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-showcase">
+            <img src="assets/CoreSynergyDynamic.webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Logo" class="footer-brand-lockup-img" width="120" height="120" loading="lazy">
+            <div class="brand-text">
+              <span class="brand-title" style="color:#ffffff;">CORE<span>SYNERGY</span></span>
+              <span class="brand-sub" style="color:#b9b4c4;">DYNAMIC SDN. BHD.</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:#c9c4d3;" data-i18n="footer.desc">
+            CORESYNERGY DYNAMIC SDN. BHD. is a Malaysian consultancy, business process digitalization, and corporate training institution empowering compliant, high-performing enterprises.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.quickLinks">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Our Services</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
+            <li><a href="bulletin.html" data-i18n="nav.bulletin">Bulletin Update</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.standardsTitle">Flagship Standards</h3>
+          <ul class="footer-links">
+            <li><a href="consultancy-iso.html#iso-9001">ISO 9001:2015 (QMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-45001">ISO 45001:2018 (OHSMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-14001">ISO 14001:2015 (EMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-27001">ISO/IEC 27001:2022 (ISMS)</a></li>
+            <li><a href="consultancy-smeta.html">SMETA (SEDEX)</a></li>
+            <li><a href="consultancy-gdpmd.html">GDPMD (Medical Devices)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.contactTitle">Corporate Office</h3>
+          <ul class="footer-links">
+            <li data-i18n="contact.hqAddress">Level 18, Menara Coresynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia</li>
+            <li><a href="tel:+60327894500">+60 3-2789 4500</a></li>
+            <li><a href="mailto:enquiry@coresynergy.com.my">enquiry@coresynergy.com.my</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 CORESYNERGY DYNAMIC SDN. BHD. (201901034812). All rights reserved.</span>
+        <span data-i18n="footer.netlifyReady">PEOPLE.PROCESSES.PROGRESS. • HRD Corp Registered Training Provider</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

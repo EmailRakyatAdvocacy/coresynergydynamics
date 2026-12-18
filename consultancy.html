@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme") || "light";
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Consultancy Services — ISO, GDPMD, SMETA &amp; Corporate Strategy | CORESYNERGY DYNAMIC SDN. BHD.</title>
+  <meta name="description" content="Practical consultancy in Malaysia for ISO Management Systems (ISO 9001, 45001, 14001, 27001), GDPMD medical device compliance, SMETA (SEDEX) ethical trade audits, and Corporate Branding & Business Strategy.">
+  <link rel="icon" type="image/webp" href="assets/CoreSynergyDynamic(logo).webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left">
+          <span class="utility-dot" aria-hidden="true"></span>
+          <span data-i18n="utility.badge">HRD Corp Registered Training Provider • Kuala Lumpur, Malaysia</span>
+        </div>
+        <div class="utility-right">
+          <a class="utility-link utility-contact-hide" href="tel:+60327894500" data-i18n="utility.phone">+60 3-2789 4500</a>
+          <a class="utility-link utility-contact-hide" href="mailto:enquiry@coresynergy.com.my" data-i18n="utility.email">enquiry@coresynergy.com.my</a>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          </div>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-pressed="false" aria-label="Toggle color theme">
+            <span class="theme-icon-light" aria-hidden="true">☀</span>
+            <span class="theme-icon-dark" aria-hidden="true">☾</span>
+            <span class="theme-btn-label" data-i18n="utility.themeLight">Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link" aria-label="CORESYNERGY DYNAMIC SDN. BHD. Home">
+        <span class="brand-emblem-frame">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Emblem" width="46" height="46">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CORE<span>SYNERGY</span></span>
+          <span class="brand-sub">DYNAMIC SDN. BHD.</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="services.html" class="nav-link" data-i18n="nav.services">Our Services</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="bulletin.html" class="nav-link" data-i18n="nav.bulletin">Bulletin Update</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html#corporate-enquiry-form" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Fill Out Inquiry Form</a>
+        <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <!-- Hero Banner -->
+    <section class="page-banner" aria-labelledby="consultancy-banner-heading">
+      <div class="page-banner-bg" aria-hidden="true">
+        <img src="assets/banner-services.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="container page-banner-inner">
+        <div>
+          <nav class="consult-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Consultancy</span>
+          </nav>
+          <span class="hero-eyebrow">PRACTICAL CONSULTANCY IN MALAYSIA</span>
+          <h1 id="consultancy-banner-heading">Consultancy Services</h1>
+          <p>We simplify ISO Management Systems (9001, 45001, 14001, 27001), GDPMD medical device compliance, SMETA (SEDEX) ethical trade audits, and Corporate Branding &amp; Business Strategy—guided by our structured 4-Phase PDCA Consultancy Framework.</p>
+        </div>
+        <div class="banner-emblem-card">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Emblem" width="52" height="52">
+          <div>
+            <strong style="display:block;color:#ffffff;font-size:0.9rem;">CORESYNERGY DYNAMIC</strong>
+            <span style="font-size:0.78rem;color:#d8d2e2;">ISO • GDPMD • SMETA • Strategy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-Navigation Bar -->
+    <div class="consult-subnav-bar">
+      <div class="container">
+        <nav class="consult-subnav-pills" aria-label="Consultancy disciplines">
+          <a href="consultancy.html" class="consult-subnav-pill" aria-current="page">All Consultancy</a>
+          <a href="consultancy-iso.html" class="consult-subnav-pill">1. ISO Management System</a>
+          <a href="consultancy-gdpmd.html" class="consult-subnav-pill">2. GDPMD</a>
+          <a href="consultancy-smeta.html" class="consult-subnav-pill">3. SMETA (SEDEX)</a>
+          <a href="consultancy-corporate.html" class="consult-subnav-pill">4. Corporate Branding &amp; Business Strategy</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Band 1: ISO Management System (Light) -->
+    <section class="consult-split-band" aria-labelledby="hub-iso-heading">
+      <div class="container">
+        <div class="consult-split-grid">
+          <div class="consult-split-copy reveal-left">
+            <span class="eyebrow">01 • MANAGEMENT SYSTEMS</span>
+            <h2 id="hub-iso-heading">ISO Management System</h2>
+            <p>
+              The International Organization for Standardization (ISO) sets globally recognized management benchmarks that help organizations meet client, tender, and regulatory expectations with confidence. We specialize in end-to-end implementation and audit readiness for <strong>ISO 9001 (Quality)</strong>, <strong>ISO 45001 (Occupational Health &amp; Safety)</strong>, <strong>ISO 14001 (Environmental)</strong>, and <strong>ISO/IEC 27001 (Information Security)</strong>.
+            </p>
+            <div class="consult-split-actions">
+              <a href="consultancy-iso.html" class="btn btn-primary">Read More →</a>
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20ISO%20Management%20System#corporate-enquiry-form" class="btn btn-secondary">Request ISO Proposal</a>
+            </div>
+          </div>
+          <div class="consult-media-card reveal-right">
+            <img src="assets/consultancy-iso.jpg" alt="ISO Management System consultant reviewing compliance documentation and quality standards" width="1200" height="750" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: GDPMD (Dark Contrast Band) -->
+    <section class="consult-split-band consult-split-band--dark" aria-labelledby="hub-gdpmd-heading">
+      <div class="container">
+        <div class="consult-split-grid consult-split-grid--media-first">
+          <div class="consult-media-card reveal-left">
+            <img src="assets/consultancy-gdpmd.jpg" alt="Medical device diagnostic ultrasound equipment quality and distribution compliance under GDPMD" width="1200" height="750" loading="lazy">
+          </div>
+          <div class="consult-split-copy reveal-right">
+            <span class="eyebrow">02 • MEDICAL DEVICE REGULATORY COMPLIANCE</span>
+            <h2 id="hub-gdpmd-heading">GDPMD</h2>
+            <p>
+              Good Distribution Practice for Medical Devices (GDPMD) guarantees the safety, performance, and quality of medical devices throughout the supply chain under Malaysia’s Medical Device Act 2012 (Act 737). Our consultancy covers storage, transportation and delivery, installation, documentation, traceability, product sourcing, commissioning, calibration, and after-sales maintenance.
+            </p>
+            <div class="consult-split-actions">
+              <a href="consultancy-gdpmd.html" class="btn btn-primary">Read More →</a>
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20GDPMD#corporate-enquiry-form" class="btn btn-secondary" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);">Request GDPMD Proposal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: SMETA / SEDEX (Light) -->
+    <section class="consult-split-band" aria-labelledby="hub-smeta-heading">
+      <div class="container">
+        <div class="consult-split-grid">
+          <div class="consult-split-copy reveal-left">
+            <span class="eyebrow">03 • ETHICAL SUPPLY CHAIN &amp; SOCIAL COMPLIANCE</span>
+            <h2 id="hub-smeta-heading">SMETA (SEDEX)</h2>
+            <p>
+              SMETA (Sedex Members Ethical Trade Audit) is one of the world’s most widely used social audit methodologies, enabling Malaysian manufacturers and exporters to prove responsible business practices to global buyers. We prepare your facility for both 2-Pillar and 4-Pillar SMETA audits covering Labour Standards, Health &amp; Safety, Environment, and Business Ethics.
+            </p>
+            <div class="consult-split-actions">
+              <a href="consultancy-smeta.html" class="btn btn-primary">Read More →</a>
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20SMETA%20(SEDEX)#corporate-enquiry-form" class="btn btn-secondary">Request SMETA Proposal</a>
+            </div>
+          </div>
+          <div class="consult-media-card reveal-right">
+            <img src="assets/consultancy-smeta.jpg" alt="Modern industrial manufacturing facility prepared for SMETA SEDEX ethical trade compliance audit" width="1200" height="750" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Corporate Branding & Business Strategy (Dark Contrast Band) -->
+    <section class="consult-split-band consult-split-band--dark" aria-labelledby="hub-corporate-heading">
+      <div class="container">
+        <div class="consult-split-grid consult-split-grid--media-first">
+          <div class="consult-media-card reveal-left">
+            <img src="assets/consultancy-corporate.jpg" alt="Clean modern executive workspace for Corporate Branding and Business Strategy planning" width="1200" height="750" loading="lazy">
+          </div>
+          <div class="consult-split-copy reveal-right">
+            <span class="eyebrow">04 • GROWTH &amp; EXECUTIVE ADVISORY</span>
+            <h2 id="hub-corporate-heading">Corporate Branding &amp; Business Strategy</h2>
+            <p>
+              Align your market positioning, corporate identity, and operational KPIs for sustainable growth. We partner with founders, C-suite leaders, and management teams to sharpen brand architecture, refine go-to-market positioning, and build structured execution scorecards that win enterprise tenders and customer trust.
+            </p>
+            <div class="consult-split-actions">
+              <a href="consultancy-corporate.html" class="btn btn-primary">Read More →</a>
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20Corporate%20Branding%20%26%20Business%20Strategy#corporate-enquiry-form" class="btn btn-secondary" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.08);">Request Strategy Proposal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Phase PDCA Consultancy Methodology (Consultancy Only) -->
+    <section class="section" aria-labelledby="consult-pdca-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">OUR CONSULTANCY METHODOLOGY</span>
+          <h2 id="consult-pdca-heading" class="section-title">The 4-Phase PDCA Consultancy Framework</h2>
+          <p class="section-desc">Every CORESYNERGY consultancy engagement—across ISO, GDPMD, SMETA (SEDEX), and Corporate Strategy—follows our proven Plan-Do-Check-Act execution roadmap.</p>
+        </div>
+
+        <div id="home-pdca-grid" class="pdca-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-banner-shell reveal-up">
+          <div>
+            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:0.5rem;">Ready to Start Your Certification or Advisory Journey?</h2>
+            <p style="color:var(--text-muted);">Speak with our senior consultants for a complimentary gap-readiness discussion and receive a tailored consultancy proposal within 4 business hours.</p>
+          </div>
+          <div>
+            <a href="contact.html#corporate-enquiry-form" class="btn btn-primary">Discuss Your Consultancy Needs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-showcase">
+            <img src="assets/CoreSynergyDynamic.webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Logo" class="footer-brand-lockup-img" width="120" height="120" loading="lazy">
+            <div class="brand-text">
+              <span class="brand-title" style="color:#ffffff;">CORE<span>SYNERGY</span></span>
+              <span class="brand-sub" style="color:#b9b4c4;">DYNAMIC SDN. BHD.</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:#c9c4d3;" data-i18n="footer.desc">
+            CORESYNERGY DYNAMIC SDN. BHD. is a Malaysian consultancy, business process digitalization, and corporate training institution empowering compliant, high-performing enterprises.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.quickLinks">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Our Services</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
+            <li><a href="bulletin.html" data-i18n="nav.bulletin">Bulletin Update</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.standardsTitle">Flagship Standards</h3>
+          <ul class="footer-links">
+            <li><a href="consultancy-iso.html#iso-9001">ISO 9001:2015 (QMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-45001">ISO 45001:2018 (OHSMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-14001">ISO 14001:2015 (EMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-27001">ISO/IEC 27001:2022 (ISMS)</a></li>
+            <li><a href="consultancy-smeta.html">SMETA (SEDEX)</a></li>
+            <li><a href="consultancy-gdpmd.html">GDPMD (Medical Devices)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.contactTitle">Corporate Office</h3>
+          <ul class="footer-links">
+            <li data-i18n="contact.hqAddress">Level 18, Menara Coresynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia</li>
+            <li><a href="tel:+60327894500">+60 3-2789 4500</a></li>
+            <li><a href="mailto:enquiry@coresynergy.com.my">enquiry@coresynergy.com.my</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 CORESYNERGY DYNAMIC SDN. BHD. (201901034812). All rights reserved.</span>
+        <span data-i18n="footer.netlifyReady">PEOPLE.PROCESSES.PROGRESS. • HRD Corp Registered Training Provider</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

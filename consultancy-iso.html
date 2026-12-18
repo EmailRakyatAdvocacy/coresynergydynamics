@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme") || "light";
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>ISO Management System Consultancy (ISO 9001, 45001, 14001, 27001) | CORESYNERGY DYNAMIC SDN. BHD.</title>
+  <meta name="description" content="End-to-end ISO Management System consultancy in Malaysia for ISO 9001:2015 (QMS), ISO 45001:2018 (OHSMS), ISO 14001:2015 (EMS), and ISO/IEC 27001:2022 (ISMS) guided by our 4-Phase PDCA Framework.">
+  <link rel="icon" type="image/webp" href="assets/CoreSynergyDynamic(logo).webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-bar-inner">
+        <div class="utility-left">
+          <span class="utility-dot" aria-hidden="true"></span>
+          <span data-i18n="utility.badge">HRD Corp Registered Training Provider • Kuala Lumpur, Malaysia</span>
+        </div>
+        <div class="utility-right">
+          <a class="utility-link utility-contact-hide" href="tel:+60327894500" data-i18n="utility.phone">+60 3-2789 4500</a>
+          <a class="utility-link utility-contact-hide" href="mailto:enquiry@coresynergy.com.my" data-i18n="utility.email">enquiry@coresynergy.com.my</a>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          </div>
+          <button type="button" id="theme-toggle-btn" class="theme-btn" aria-pressed="false" aria-label="Toggle color theme">
+            <span class="theme-icon-light" aria-hidden="true">☀</span>
+            <span class="theme-icon-dark" aria-hidden="true">☾</span>
+            <span class="theme-btn-label" data-i18n="utility.themeLight">Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link" aria-label="CORESYNERGY DYNAMIC SDN. BHD. Home">
+        <span class="brand-emblem-frame">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Emblem" width="46" height="46">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CORE<span>SYNERGY</span></span>
+          <span class="brand-sub">DYNAMIC SDN. BHD.</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="services.html" class="nav-link" data-i18n="nav.services">Our Services</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="bulletin.html" class="nav-link" data-i18n="nav.bulletin">Bulletin Update</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contact.html#corporate-enquiry-form" class="btn btn-primary btn-sm nav-cta-desktop" data-i18n="nav.cta">Fill Out Inquiry Form</a>
+        <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <!-- Hero Banner -->
+    <section class="page-banner" aria-labelledby="iso-banner-heading">
+      <div class="page-banner-bg" aria-hidden="true">
+        <img src="assets/consultancy-iso.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="container page-banner-inner">
+        <div>
+          <nav class="consult-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="consultancy.html">Consultancy</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">ISO Management System</span>
+          </nav>
+          <span class="hero-eyebrow">CONSULTANCY • INTERNATIONAL STANDARDS</span>
+          <h1 id="iso-banner-heading">ISO Management System Consultancy</h1>
+          <p>Practical, audit-ready implementation for ISO 9001, ISO 45001, ISO 14001, and ISO/IEC 27001—helping Malaysian organizations meet tender requirements, pass certification audits, and build systems teams actually use.</p>
+        </div>
+        <div class="banner-emblem-card">
+          <img src="assets/CoreSynergyDynamic(logo).webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Emblem" width="52" height="52">
+          <div>
+            <strong style="display:block;color:#ffffff;font-size:0.9rem;">CORE ISO STANDARDS</strong>
+            <span style="font-size:0.78rem;color:#d8d2e2;">9001 • 45001 • 14001 • 27001</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultancy Sub-Navigation -->
+    <div class="consult-subnav-bar">
+      <div class="container">
+        <nav class="consult-subnav-pills" aria-label="Consultancy disciplines">
+          <a href="consultancy.html" class="consult-subnav-pill">All Consultancy</a>
+          <a href="consultancy-iso.html" class="consult-subnav-pill" aria-current="page">1. ISO Management System</a>
+          <a href="consultancy-gdpmd.html" class="consult-subnav-pill">2. GDPMD</a>
+          <a href="consultancy-smeta.html" class="consult-subnav-pill">3. SMETA (SEDEX)</a>
+          <a href="consultancy-corporate.html" class="consult-subnav-pill">4. Corporate Branding &amp; Business Strategy</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Editorial Overview -->
+    <section class="consult-split-band" aria-labelledby="iso-overview-heading">
+      <div class="container">
+        <div class="consult-split-grid">
+          <div class="consult-split-copy reveal-left">
+            <span class="eyebrow">ISO MADE PRACTICAL</span>
+            <h2 id="iso-overview-heading">Build Compliance Systems Your Team Can Run With Confidence</h2>
+            <p>
+              Too many organizations end up with bulky manuals that sit on shelves until audit week. At CORESYNERGY DYNAMIC SDN. BHD., our lead auditors and practitioners design lean, tailored management systems mapped directly to your real workflows—whether you are pursuing your first certification, integrating multiple ISO standards (IMS), or transitioning to the latest edition.
+            </p>
+            <div class="consult-split-actions">
+              <a href="contact.html?course=Consultancy%20%E2%80%94%20ISO%20Management%20System#corporate-enquiry-form" class="btn btn-primary">Request Free Gap Discussion</a>
+              <a href="training.html?category=iso-training" class="btn btn-secondary">View ISO Training Courses</a>
+            </div>
+          </div>
+          <div class="consult-media-card reveal-right">
+            <img src="assets/consultancy-iso.jpg" alt="Consultant preparing ISO 9001, 45001, 14001, and 27001 compliance documentation" width="1200" height="750" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core ISO Standards We Handle (ISO 9001, 45001, 14001, 27001) -->
+    <section class="section section-alt" aria-labelledby="iso-standards-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">OUR CORE ISO PORTFOLIO</span>
+          <h2 id="iso-standards-heading" class="section-title">Four Flagship ISO Standards We Implement</h2>
+          <p class="section-desc">We deliver single-standard and Integrated Management System (IMS) consultancy across Malaysia’s four most sought-after ISO certifications.</p>
+        </div>
+
+        <div class="consult-std-grid consult-std-grid--2col">
+          <!-- ISO 9001 -->
+          <article id="iso-9001" class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">ISO 9001:2015</span>
+            </div>
+            <h3>Quality Management System (QMS)</h3>
+            <p>Establish consistent product and service quality, streamline operational SOPs, reduce rework, and qualify for government and GLC tenders.</p>
+            <ul class="check-list">
+              <li>Process mapping, quality objectives &amp; risk-based thinking</li>
+              <li>Documented information control &amp; customer satisfaction tracking</li>
+              <li>Internal audit readiness &amp; Certification Body Stage 1/2 support</li>
+            </ul>
+            <footer class="consult-std-footer">
+              <a href="contact.html?course=ISO%209001%20Consultancy#corporate-enquiry-form" class="btn btn-secondary btn-sm">Enquire ISO 9001 Consultancy →</a>
+            </footer>
+          </article>
+
+          <!-- ISO 45001 -->
+          <article id="iso-45001" class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">ISO 45001:2018</span>
+            </div>
+            <h3>Occupational Health &amp; Safety (OHSMS)</h3>
+            <p>Protect your workforce, prevent workplace injuries, and demonstrate full compliance with Malaysia’s OSHA (Amendment) 2022 requirements.</p>
+            <ul class="check-list">
+              <li>HIRARC hazard identification &amp; occupational risk controls</li>
+              <li>Legal register alignment (DOSH / OSHA Malaysia) &amp; emergency drills</li>
+              <li>Worker participation, incident investigation &amp; safety KPI tracking</li>
+            </ul>
+            <footer class="consult-std-footer">
+              <a href="contact.html?course=ISO%2045001%20Consultancy#corporate-enquiry-form" class="btn btn-secondary btn-sm">Enquire ISO 45001 Consultancy →</a>
+            </footer>
+          </article>
+
+          <!-- ISO 14001 -->
+          <article id="iso-14001" class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">ISO 14001:2015</span>
+            </div>
+            <h3>Environmental Management System (EMS)</h3>
+            <p>Manage environmental aspects, minimize scheduled waste and emissions, support ESG commitments, and meet DOE Malaysia regulatory obligations.</p>
+            <ul class="check-list">
+              <li>Environmental Aspects &amp; Impacts (EAI) lifecycle assessment</li>
+              <li>Environmental Quality Act (EQA) &amp; DOE compliance register</li>
+              <li>Resource efficiency, waste reduction &amp; emergency spill preparedness</li>
+            </ul>
+            <footer class="consult-std-footer">
+              <a href="contact.html?course=ISO%2014001%20Consultancy#corporate-enquiry-form" class="btn btn-secondary btn-sm">Enquire ISO 14001 Consultancy →</a>
+            </footer>
+          </article>
+
+          <!-- ISO/IEC 27001 -->
+          <article id="iso-27001" class="consult-std-card reveal-up">
+            <div class="consult-std-head">
+              <span class="consult-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <span class="pillar-code">ISO/IEC 27001:2022</span>
+            </div>
+            <h3>Information Security Management (ISMS)</h3>
+            <p>Safeguard sensitive corporate data, cloud assets, and customer records while aligning with PDPA, BNM RMiT, and Cyber Security Act expectations.</p>
+            <ul class="check-list">
+              <li>Information asset inventory, risk treatment plan &amp; Statement of Applicability (SoA)</li>
+              <li>Annex A 93 security controls across Organizational, People, Physical &amp; Tech domains</li>
+              <li>Incident response readiness, access governance &amp; pre-audit stress testing</li>
+            </ul>
+            <footer class="consult-std-footer">
+              <a href="contact.html?course=ISO%2027001%20Consultancy#corporate-enquiry-form" class="btn btn-secondary btn-sm">Enquire ISO 27001 Consultancy →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Phase PDCA Consultancy Methodology -->
+    <section class="section" aria-labelledby="iso-pdca-heading">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">OUR CONSULTANCY METHODOLOGY</span>
+          <h2 id="iso-pdca-heading" class="section-title">The 4-Phase PDCA Consultancy Framework</h2>
+          <p class="section-desc">We guide your organization from initial gap diagnosis through external Certification Body sign-off using our structured 4-phase PDCA methodology.</p>
+        </div>
+
+        <div id="home-pdca-grid" class="pdca-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-banner-shell reveal-up">
+          <div>
+            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:0.5rem;">Planning ISO 9001, 45001, 14001, or 27001 Certification?</h2>
+            <p style="color:var(--text-muted);">Share your target standard and timeline—our lead consultants will prepare a clear implementation scope and quotation within 4 business hours.</p>
+          </div>
+          <div>
+            <a href="contact.html?course=Consultancy%20%E2%80%94%20ISO%20Management%20System#corporate-enquiry-form" class="btn btn-primary">Request ISO Consultancy Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand-showcase">
+            <img src="assets/CoreSynergyDynamic.webp" alt="CORESYNERGY DYNAMIC SDN. BHD. Official Logo" class="footer-brand-lockup-img" width="120" height="120" loading="lazy">
+            <div class="brand-text">
+              <span class="brand-title" style="color:#ffffff;">CORE<span>SYNERGY</span></span>
+              <span class="brand-sub" style="color:#b9b4c4;">DYNAMIC SDN. BHD.</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:#c9c4d3;" data-i18n="footer.desc">
+            CORESYNERGY DYNAMIC SDN. BHD. is a Malaysian consultancy, business process digitalization, and corporate training institution empowering compliant, high-performing enterprises.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.quickLinks">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Our Services</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
+            <li><a href="bulletin.html" data-i18n="nav.bulletin">Bulletin Update</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.standardsTitle">Flagship Standards</h3>
+          <ul class="footer-links">
+            <li><a href="consultancy-iso.html#iso-9001">ISO 9001:2015 (QMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-45001">ISO 45001:2018 (OHSMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-14001">ISO 14001:2015 (EMS)</a></li>
+            <li><a href="consultancy-iso.html#iso-27001">ISO/IEC 27001:2022 (ISMS)</a></li>
+            <li><a href="consultancy-smeta.html">SMETA (SEDEX)</a></li>
+            <li><a href="consultancy-gdpmd.html">GDPMD (Medical Devices)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer.contactTitle">Corporate Office</h3>
+          <ul class="footer-links">
+            <li data-i18n="contact.hqAddress">Level 18, Menara Coresynergy, Jalan Tun Razak, 50400 Kuala Lumpur, Malaysia</li>
+            <li><a href="tel:+60327894500">+60 3-2789 4500</a></li>
+            <li><a href="mailto:enquiry@coresynergy.com.my">enquiry@coresynergy.com.my</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 CORESYNERGY DYNAMIC SDN. BHD. (201901034812). All rights reserved.</span>
+        <span data-i18n="footer.netlifyReady">PEOPLE.PROCESSES.PROGRESS. • HRD Corp Registered Training Provider</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

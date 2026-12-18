@@ -409,27 +409,33 @@ export const CORE_PILLARS = [
     badge: { en: 'Strategic Advisory', ms: 'Penasihat Strategik' },
     title: { en: 'CONSULTANCY', ms: 'PERUNDINGAN (CONSULTANCY)' },
     summary: {
-      en: 'End-to-end management system architecture, human capital advisory, and corporate growth strategy.',
-      ms: 'Seni bina sistem pengurusan menyeluruh, penasihat modal insan, dan strategi pertumbuhan korporat.'
+      en: 'End-to-end ISO management systems, GDPMD medical device compliance, SMETA ethical trade audits, and corporate growth strategy.',
+      ms: 'Sistem pengurusan ISO menyeluruh, pematuhan peranti perubatan GDPMD, audit perdagangan beretika SMETA, dan strategi pertumbuhan korporat.'
     },
     items: [
       {
         num: 1,
         topicId: 'iso-management-system',
         title: { en: 'ISO MANAGEMENT SYSTEM', ms: 'SISTEM PENGURUSAN ISO' },
-        href: 'bulletin.html?topic=iso-management-system#bulletin-updates'
+        href: 'consultancy-iso.html'
       },
       {
         num: 2,
-        topicId: 'hr-management-customer-service',
-        title: { en: 'HR MANAGEMENT AND CUSTOMER SERVICE', ms: 'PENGURUSAN HR DAN KHIDMAT PELANGGAN' },
-        href: 'bulletin.html?topic=hr-management-customer-service#bulletin-updates'
+        topicId: 'gdpmd',
+        title: { en: 'GDPMD', ms: 'GDPMD' },
+        href: 'consultancy-gdpmd.html'
       },
       {
         num: 3,
+        topicId: 'smeta',
+        title: { en: 'SMETA (SEDEX)', ms: 'SMETA (SEDEX)' },
+        href: 'consultancy-smeta.html'
+      },
+      {
+        num: 4,
         topicId: 'corporate-branding-business-strategy',
         title: { en: 'CORPORATE BRANDING AND BUSINESS STRATEGY', ms: 'PENJENAMAAN KORPORAT DAN STRATEGI PERNIAGAAN' },
-        href: 'bulletin.html?topic=corporate-branding-business-strategy#bulletin-updates'
+        href: 'consultancy-corporate.html'
       }
     ]
   },
@@ -448,7 +454,7 @@ export const CORE_PILLARS = [
         num: 1,
         topicId: 'business-process-digitalization',
         title: { en: 'BUSINESS PROCESS DIGITALIZATION', ms: 'PENDIGITALAN PROSES PERNIAGAAN' },
-        href: 'bulletin.html?topic=business-process-digitalization#bulletin-updates'
+        href: 'services.html'
       }
     ]
   },
@@ -456,117 +462,40 @@ export const CORE_PILLARS = [
     id: 'training-services',
     roman: 'III',
     code: 'III. TRAINING SERVICES',
-    badge: { en: '133 Courses • 7 Categories', ms: '133 Kursus • 7 Kategori' },
+    badge: { en: '133 Courses • HRD Corp', ms: '133 Kursus • HRD Corp' },
     title: { en: 'TRAINING SERVICES', ms: 'PERKHIDMATAN LATIHAN' },
     summary: {
-      en: '133 HRD Corp claimable corporate training courses across 7 specialized categories (2026 Edition)—linked directly to our Training Catalogue & Bulletin Updates.',
-      ms: '133 kursus latihan korporat layak HRD Corp merentasi 7 kategori khusus (Edisi 2026)—dipautkan terus ke Katalog Latihan & Buletin Terkini.'
+      en: '133 HRD Corp claimable corporate training courses across 7 specialized categories (2026 Edition)—aligned directly with our Training Catalogue.',
+      ms: '133 kursus latihan korporat layak HRD Corp merentasi 7 kategori khusus (Edisi 2026)—diselaraskan terus dengan Katalog Latihan kami.'
     },
     items: [
       {
         num: 1,
         featured: true,
-        topicId: 'safety-and-health',
-        title: { en: 'Safety and Health', ms: 'Keselamatan dan Kesihatan' },
-        href: 'bulletin.html?topic=safety-and-health#bulletin-updates'
+        topicId: 'internal-audit-training',
+        title: { en: 'Internal Audit Training', ms: 'Latihan Audit Dalaman (Internal Audit Training)' },
+        href: 'training.html?category=iso-training&subcat=Internal%20Audit%20Training'
       },
       {
         num: 2,
         featured: true,
-        topicId: 'communication-skills',
-        title: { en: 'Communication Skills', ms: 'Kemahiran Komunikasi' },
-        href: 'bulletin.html?topic=communication-skills#bulletin-updates'
+        topicId: 'awareness-training',
+        title: { en: 'Awareness Training', ms: 'Latihan Kesedaran (Awareness Training)' },
+        href: 'training.html?category=iso-training&subcat=Awareness%20Training'
       },
       {
         num: 3,
         featured: true,
-        topicId: 'cyber-security-training',
-        title: { en: 'Cyber Security Training', ms: 'Latihan Keselamatan Siber' },
-        href: 'bulletin.html?topic=cyber-security-training#bulletin-updates'
+        topicId: 'corporate-training',
+        title: { en: 'Corporate Training', ms: 'Latihan Korporat (Corporate Training)' },
+        href: 'training.html#catalog-explorer-heading'
       },
       {
         num: 4,
-        topicId: 'grooming',
-        title: { en: 'Grooming', ms: 'Penampilan Diri (Grooming)' },
-        href: 'bulletin.html?topic=grooming#bulletin-updates'
-      },
-      {
-        num: 5,
+        featured: true,
         topicId: 'team-building',
         title: { en: 'Team Building', ms: 'Pembinaan Pasukan (Team Building)' },
-        href: 'bulletin.html?topic=team-building#bulletin-updates'
-      },
-      {
-        num: 6,
-        topicId: 'customer-service',
-        title: { en: 'Customer Service', ms: 'Khidmat Pelanggan' },
-        href: 'bulletin.html?topic=customer-service#bulletin-updates'
-      },
-      {
-        num: 7,
-        topicId: 'project-management',
-        title: { en: 'Project Management', ms: 'Pengurusan Projek' },
-        href: 'bulletin.html?topic=project-management#bulletin-updates'
-      },
-      {
-        num: 8,
-        topicId: 'sales-and-marketing',
-        title: { en: 'Sales and Marketing', ms: 'Jualan dan Pemasaran' },
-        href: 'bulletin.html?topic=sales-and-marketing#bulletin-updates'
-      },
-      {
-        num: 9,
-        topicId: 'personal-effectiveness',
-        title: { en: 'Personal Effectiveness', ms: 'Keberkesanan Diri' },
-        href: 'bulletin.html?topic=personal-effectiveness#bulletin-updates'
-      },
-      {
-        num: 10,
-        topicId: 'corporate-leadership',
-        title: { en: 'Corporate Leadership', ms: 'Kepimpinan Korporat' },
-        href: 'bulletin.html?topic=corporate-leadership#bulletin-updates'
-      },
-      {
-        num: 11,
-        topicId: 'microsoft-application',
-        title: { en: 'Microsoft Application', ms: 'Aplikasi Microsoft' },
-        href: 'bulletin.html?topic=microsoft-application#bulletin-updates'
-      },
-      {
-        num: 12,
-        topicId: 'finance-and-accounting',
-        title: { en: 'Finance and Accounting', ms: 'Kewangan dan Perakaunan' },
-        href: 'bulletin.html?topic=finance-and-accounting#bulletin-updates'
-      },
-      {
-        num: 13,
-        topicId: 'human-resource-and-legal',
-        title: { en: 'Human Resource and Legal', ms: 'Sumber Manusia dan Perundangan' },
-        href: 'bulletin.html?topic=human-resource-and-legal#bulletin-updates'
-      },
-      {
-        num: 14,
-        topicId: 'certification-program-series',
-        title: { en: 'Certification Program Series', ms: 'Siri Program Pensijilan' },
-        href: 'bulletin.html?topic=certification-program-series#bulletin-updates'
-      },
-      {
-        num: 15,
-        topicId: 'supply-chain-management',
-        title: { en: 'Supply Chain Management', ms: 'Pengurusan Rantaian Bekalan' },
-        href: 'bulletin.html?topic=supply-chain-management#bulletin-updates'
-      },
-      {
-        num: 16,
-        topicId: 'management-and-supervisory',
-        title: { en: 'Management and Supervisory', ms: 'Pengurusan dan Penyeliaan' },
-        href: 'bulletin.html?topic=management-and-supervisory#bulletin-updates'
-      },
-      {
-        num: 17,
-        topicId: 'engineering-technical-and-maintenance',
-        title: { en: 'Engineering, Technical and Maintenance', ms: 'Kejuruteraan, Teknikal dan Penyelenggaraan' },
-        href: 'bulletin.html?topic=engineering-technical-and-maintenance#bulletin-updates'
+        href: 'training.html?category=organizational-effectiveness&subcat=Self%20%26%20Team%20Motivation'
       }
     ]
   }
@@ -1631,6 +1560,7 @@ export const BULLETINS = [
 export const TEAM_MEMBERS = [
   {
     id: 'chairman',
+    orgTier: 1,
     badge: 'CHAIRMAN',
     name: 'Raja Emel',
     photoLayout: 'editorial-photo',
@@ -1640,22 +1570,23 @@ export const TEAM_MEMBERS = [
       ms: 'Pengerusi'
     },
     credential: {
-      en: 'Board Governance • Corporate Direction & Strategic Stewardship',
-      ms: 'Tadbir Urus Lembaga • Hala Tuju Korporat & Kepimpinan Strategik'
+      en: 'Board Leadership • Corporate Governance & Stakeholder Relations',
+      ms: 'Kepimpinan Lembaga • Tadbir Urus Korporat & Hubungan Pihak Berkepentingan'
     },
     image: 'assets/Chairman.jpg',
     bio: {
-      en: 'Provides board-level stewardship, institutional governance, and strategic direction for CORESYNERGY DYNAMIC SDN. BHD. across regulated Malaysian enterprises, GLCs, and public-sector partnerships.',
-      ms: 'Menyediakan kepimpinan peringkat lembaga, tadbir urus institusi, dan hala tuju strategik bagi CORESYNERGY DYNAMIC SDN. BHD. merentasi perusahaan terkawal Malaysia, GLC dan kerjasama sektor awam.'
+      en: 'Leads the Board of Directors and provides overarching strategic guidance for CORESYNERGY DYNAMIC SDN. BHD. Drawing on extensive industry leadership, he directs corporate governance, high-level stakeholder relations, and long-term market positioning while monitoring executive alignment, ethical standards, and sustainable value creation across all ISO consultancy and training practices.',
+      ms: 'Menerajui Lembaga Pengarah dan menyediakan panduan strategik menyeluruh untuk CORESYNERGY DYNAMIC SDN. BHD. Berbekalkan kepimpinan industri yang luas, beliau mengarahkan tadbir urus korporat, hubungan pihak berkepentingan peringkat tinggi, dan kedudukan pasaran jangka panjang sambil memantau penjajaran eksekutif, piawaian etika, serta penciptaan nilai mampan merentasi semua amalan perundingan dan latihan ISO.'
     },
     specialties: {
-      en: ['Board & Corporate Governance', 'Strategic Partnerships', 'Institutional Leadership'],
-      ms: ['Tadbir Urus Lembaga & Korporat', 'Kerjasama Strategik', 'Kepimpinan Institusi']
+      en: ['Board & Corporate Governance', 'Stakeholder Relations', 'Market Positioning & Ethics'],
+      ms: ['Tadbir Urus Lembaga & Korporat', 'Hubungan Pihak Berkepentingan', 'Kedudukan Pasaran & Etika']
     },
     catalogLink: 'training.html?category=corporate-leadership'
   },
   {
     id: 'ceo',
+    orgTier: 2,
     badge: 'CEO',
     name: 'Mohd Jazli',
     photoLayout: 'editorial-photo',
@@ -1665,47 +1596,23 @@ export const TEAM_MEMBERS = [
       ms: 'Ketua Pegawai Eksekutif'
     },
     credential: {
-      en: 'Executive Leadership • Corporate Strategy & ISO Governance',
-      ms: 'Kepimpinan Eksekutif • Strategi Korporat & Tadbir Urus ISO'
+      en: 'Strategic Vision • Corporate Growth & ISO Management Systems',
+      ms: 'Visi Strategik • Pertumbuhan Korporat & Sistem Pengurusan ISO'
     },
     image: 'assets/CEO.jpg',
     bio: {
-      en: 'Leads CORESYNERGY DYNAMIC SDN. BHD.’s executive strategy across ISO management system consultancy, business process digitalization, and nationwide corporate training programmes.',
-      ms: 'Menerajui strategi eksekutif CORESYNERGY DYNAMIC SDN. BHD. merentasi perundingan sistem pengurusan ISO, pendigitalan proses perniagaan, dan program latihan korporat seluruh negara.'
+      en: 'Leads the strategic vision, corporate growth, and market expansion of CORESYNERGY DYNAMIC SDN. BHD. With deep expertise in ISO management systems and organizational development, he directs executive leadership across consultancy, auditing, and corporate training practices while monitoring long-term commercial performance, strategic partnerships, and industry innovation to empower clients with sustainable operational excellence.',
+      ms: 'Menerajui visi strategik, pertumbuhan korporat, dan peluasan pasaran CORESYNERGY DYNAMIC SDN. BHD. Dengan kepakaran mendalam dalam sistem pengurusan ISO dan pembangunan organisasi, beliau mengarahkan kepimpinan eksekutif merentasi amalan perundingan, pengauditan, dan latihan korporat sambil memantau prestasi komersial jangka panjang, kerjasama strategik, dan inovasi industri bagi memperkasa pelanggan dengan kecemerlangan operasi yang mampan.'
     },
     specialties: {
-      en: ['Corporate Branding & Business Strategy', 'ISO Management Systems', 'Corporate Leadership'],
-      ms: ['Penjenamaan Korporat & Strategi Perniagaan', 'Sistem Pengurusan ISO', 'Kepimpinan Korporat']
+      en: ['Corporate Growth & Market Expansion', 'ISO Management Systems', 'Organizational Development'],
+      ms: ['Pertumbuhan Korporat & Peluasan Pasaran', 'Sistem Pengurusan ISO', 'Pembangunan Organisasi']
     },
     catalogLink: 'training.html?category=corporate-leadership'
   },
   {
-    id: 'cfo',
-    badge: 'CFO',
-    name: 'Mohd Hafiz',
-    photoLayout: 'editorial-photo',
-    objectPosition: '54% 16%',
-    role: {
-      en: 'Chief Financial Officer',
-      ms: 'Ketua Pegawai Kewangan'
-    },
-    credential: {
-      en: 'Corporate Finance • Risk Governance & Commercial Advisory',
-      ms: 'Kewangan Korporat • Tadbir Urus Risiko & Penasihat Komersial'
-    },
-    image: 'assets/CFO.jpg',
-    bio: {
-      en: 'Oversees financial governance, enterprise risk management, commercial budgeting, and financial compliance training frameworks for corporate and public-sector clients.',
-      ms: 'Menyelia tadbir urus kewangan, pengurusan risiko perusahaan, belanjawan komersial, dan rangka kerja latihan pematuhan kewangan untuk pelanggan korporat dan sektor awam.'
-    },
-    specialties: {
-      en: ['Finance & Accounting', 'Cost Control & Financial Reporting', 'Risk Governance'],
-      ms: ['Kewangan & Perakaunan', 'Kawalan Kos & Pelaporan Kewangan', 'Tadbir Urus Risiko']
-    },
-    catalogLink: 'training.html?category=organizational-effectiveness'
-  },
-  {
     id: 'coo',
+    orgTier: 3,
     badge: 'COO',
     name: 'Zaliza Noraniza',
     fullName: 'Zaliza Noraniza / Zaliza Ibrahim',
@@ -1716,22 +1623,35 @@ export const TEAM_MEMBERS = [
       ms: 'Ketua Pegawai Operasi'
     },
     credential: {
-      en: 'Operational Excellence • Process Digitalization & Quality Delivery',
-      ms: 'Kecemerlangan Operasi • Pendigitalan Proses & Penyampaian Kualiti'
+      en: 'Operational Strategy • End-to-End Delivery & Quality Assurance',
+      ms: 'Strategi Operasi • Penyampaian Menyeluruh & Jaminan Kualiti'
+    },
+    orgUnits: {
+      en: [
+        'Business Transformation Unit',
+        'Talent Development Unit',
+        'Digital Transformation Unit'
+      ],
+      ms: [
+        'Unit Transformasi Perniagaan',
+        'Unit Pembangunan Bakat',
+        'Unit Transformasi Digital'
+      ]
     },
     image: 'assets/COO-Zaliza.jpg',
     bio: {
-      en: 'Directs end-to-end operational delivery, business process digitalization, PDCA implementation roadmaps, and quality management execution across client engagements.',
-      ms: 'Mengarahkan penyampaian operasi menyeluruh, pendigitalan proses perniagaan, pelan pelaksanaan PDCA, dan pelaksanaan pengurusan kualiti merentasi projek pelanggan.'
+      en: 'Leads overall operational strategy and directs the end-to-end delivery of ISO consultancy, corporate auditing, and soft skills training programs. Focusing on service excellence and scalable growth, she monitors consultant utilization, regulatory compliance, and quality assurance standards to ensure every client engagement delivers measurable business impact.',
+      ms: 'Menerajui strategi operasi keseluruhan dan mengarahkan penyampaian menyeluruh bagi perundingan ISO, pengauditan korporat, dan program latihan kemahiran insaniah. Dengan tumpuan kepada kecemerlangan perkhidmatan dan pertumbuhan berskala, beliau memantau penggunaan perunding, pematuhan kawal selia, dan piawaian jaminan kualiti bagi memastikan setiap projek pelanggan memberikan impak perniagaan yang boleh diukur.'
     },
     specialties: {
-      en: ['Business Process Digitalization', 'Organizational Effectiveness', 'ISO Training & Audits'],
-      ms: ['Pendigitalan Proses Perniagaan', 'Keberkesanan Organisasi', 'Latihan & Audit ISO']
+      en: ['ISO Consultancy & Auditing Delivery', 'Soft Skills Training Operations', 'Quality Assurance & Compliance'],
+      ms: ['Penyampaian Perundingan & Audit ISO', 'Operasi Latihan Kemahiran Insaniah', 'Jaminan Kualiti & Pematuhan']
     },
     catalogLink: 'training.html?category=iso-training'
   },
   {
     id: 'cpo',
+    orgTier: 3,
     badge: 'CPO',
     name: 'Shazz Medley',
     photoLayout: 'editorial-photo',
@@ -1741,19 +1661,53 @@ export const TEAM_MEMBERS = [
       ms: 'Ketua Pegawai Modal Insan'
     },
     credential: {
-      en: 'Human Capital Strategy • HR Consultancy & Communication Mastery',
-      ms: 'Strategi Modal Insan • Perundingan HR & Penguasaan Komunikasi'
+      en: 'Human Capital Strategy • Talent Acquisition & Organizational Culture',
+      ms: 'Strategi Modal Insan • Pemerolehan Bakat & Budaya Organisasi'
+    },
+    orgUnits: {
+      en: ['Human Resource & Administration'],
+      ms: ['Sumber Manusia & Pentadbiran']
     },
     image: 'assets/CPO.jpg',
     bio: {
-      en: 'Spearheads HR management and customer service consultancy, leadership coaching, interpersonal communication skills, and personal effectiveness transformations.',
-      ms: 'Menerajui perundingan pengurusan HR dan khidmat pelanggan, bimbingan kepimpinan, kemahiran komunikasi interpersonal, serta transformasi keberkesanan diri.'
+      en: 'Leads human capital strategy, talent acquisition, and organizational culture across CORESYNERGY DYNAMIC SDN. BHD. She directs leadership development, consultant competency frameworks, and employee engagement programs while monitoring workforce performance, retention, and workplace wellbeing to cultivate a high-performing team of ISO experts and corporate trainers.',
+      ms: 'Menerajui strategi modal insan, pemerolehan bakat, dan budaya organisasi merentasi CORESYNERGY DYNAMIC SDN. BHD. Beliau mengarahkan pembangunan kepimpinan, rangka kerja kompetensi perunding, dan program penglibatan pekerja sambil memantau prestasi tenaga kerja, pengekalan bakat, dan kesejahteraan tempat kerja bagi membina pasukan pakar ISO serta jurulatih korporat berprestasi tinggi.'
     },
     specialties: {
-      en: ['HR Management & Customer Service', 'Communication Skills', 'Personal Effectiveness'],
-      ms: ['Pengurusan HR & Khidmat Pelanggan', 'Kemahiran Komunikasi', 'Keberkesanan Diri']
+      en: ['Human Capital & Talent Acquisition', 'Leadership & Competency Frameworks', 'Employee Engagement & Wellbeing'],
+      ms: ['Modal Insan & Pemerolehan Bakat', 'Kepimpinan & Rangka Kerja Kompetensi', 'Penglibatan Pekerja & Kesejahteraan']
     },
     catalogLink: 'training.html?category=personal-effectiveness'
+  },
+  {
+    id: 'cfo',
+    orgTier: 3,
+    badge: 'CFO',
+    name: 'Mohd Hafiz',
+    photoLayout: 'editorial-photo',
+    objectPosition: '54% 16%',
+    role: {
+      en: 'Chief Financial Officer',
+      ms: 'Ketua Pegawai Kewangan'
+    },
+    credential: {
+      en: 'Financial Strategy • Capital Planning & Corporate Governance',
+      ms: 'Strategi Kewangan • Perancangan Modal & Tadbir Urus Korporat'
+    },
+    orgUnits: {
+      en: ['Account & Finance'],
+      ms: ['Akaun & Kewangan']
+    },
+    image: 'assets/CFO.jpg',
+    bio: {
+      en: 'Leads financial strategy, capital planning, and corporate governance across CORESYNERGY DYNAMIC SDN. BHD. He directs budgeting, financial reporting, and risk management for ISO consultancy, auditing, and training operations while monitoring cash flow, project margins, and regulatory compliance to support sustainable, profitable expansion.',
+      ms: 'Menerajui strategi kewangan, perancangan modal, dan tadbir urus korporat merentasi CORESYNERGY DYNAMIC SDN. BHD. Beliau mengarahkan belanjawan, pelaporan kewangan, dan pengurusan risiko bagi operasi perundingan ISO, pengauditan, dan latihan sambil memantau aliran tunai, margin projek, dan pematuhan kawal selia untuk menyokong peluasan yang mampan dan menguntungkan.'
+    },
+    specialties: {
+      en: ['Financial Strategy & Budgeting', 'Risk Management & Compliance', 'Capital Planning & Margins'],
+      ms: ['Strategi Kewangan & Belanjawan', 'Pengurusan Risiko & Pematuhan', 'Perancangan Modal & Margin']
+    },
+    catalogLink: 'training.html?category=organizational-effectiveness'
   }
 ];
 

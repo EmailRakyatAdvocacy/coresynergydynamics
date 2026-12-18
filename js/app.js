@@ -326,8 +326,7 @@ function renderHomePillars() {
   if (!container) return;
 
   container.innerHTML = CORE_PILLARS.map((pillar) => {
-    const visibleItems =
-      pillar.id === 'training-services' ? pillar.items.slice(0, 3) : pillar.items;
+    const visibleItems = pillar.items;
 
     let extraBody = '';
     if (pillar.id === 'digitalization') {
@@ -351,7 +350,7 @@ function renderHomePillars() {
     } else if (pillar.id === 'consultancy') {
       footerHtml = `
         <footer class="pillar-card-footer">
-          <a href="bulletin.html?topic=iso-management-system#bulletin-updates" class="btn btn-secondary btn-sm" style="inline-size:100%;">
+          <a href="consultancy.html" class="btn btn-secondary btn-sm" style="inline-size:100%;">
             ${t('home.consultancyFooterLink')} →
           </a>
         </footer>
@@ -359,7 +358,7 @@ function renderHomePillars() {
     } else if (pillar.id === 'digitalization') {
       footerHtml = `
         <footer class="pillar-card-footer">
-          <a href="bulletin.html?topic=business-process-digitalization#bulletin-updates" class="btn btn-secondary btn-sm" style="inline-size:100%;">
+          <a href="services.html" class="btn btn-secondary btn-sm" style="inline-size:100%;">
             ${t('home.digitalFooterLink')} →
           </a>
         </footer>
@@ -559,18 +558,28 @@ function initReadinessEstimator() {
 function initTrainingCatalogFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get('category');
-  if (!cat) return;
+  const subcat = params.get('subcat');
+  const q = params.get('q');
 
-  const legacyMap = {
-    'iso-9001': 'iso-training',
-    'iso-27001': 'iso-training',
-    'iso-22301': 'iso-training',
-    governance: 'iso-training',
-    tech: 'cybersecurity-training',
-    management: 'corporate-leadership'
-  };
+  if (cat) {
+    const legacyMap = {
+      'iso-9001': 'iso-training',
+      'iso-27001': 'iso-training',
+      'iso-22301': 'iso-training',
+      governance: 'iso-training',
+      tech: 'cybersecurity-training',
+      management: 'corporate-leadership'
+    };
+    activeCategory = legacyMap[cat] || cat;
+  }
 
-  activeCategory = legacyMap[cat] || cat;
+  if (subcat) {
+    activeSubcategory = subcat;
+  }
+
+  if (q) {
+    searchQuery = q;
+  }
 }
 
 function matchesDurationFilter(durationStr, filterVal) {
@@ -1382,9 +1391,11 @@ function renderAboutTeam() {
 
   const selected = TEAM_MEMBERS.find((m) => m.id === activeTeamMemberId) || null;
   grid.classList.toggle('has-expanded-member', Boolean(selected));
+  grid.classList.remove('is-org-chart');
 
+  // Ordered left-to-right per organizational chart: Chairman -> CEO -> COO -> CPO -> CFO.
   // When a profile is clicked, place the expanded profile first so it spreads the whole top row
-  // while the other 3 profiles move smoothly onto the row below.
+  // while the other 4 profiles move smoothly onto the row below.
   const orderedMembers = selected
     ? [selected, ...TEAM_MEMBERS.filter((m) => m.id !== selected.id)]
     : TEAM_MEMBERS;
@@ -1428,7 +1439,7 @@ function renderAboutTeam() {
                   ✕
                 </button>
               </div>
-              <h3 class="team-spotlight-name">${displayName}</h3>
+              <h3 class="team-spotlight-name" tabindex="-1">${displayName}</h3>
               <p class="team-spotlight-role-sub">${member.role[currentLang]}</p>
               <p class="team-spotlight-bio">${member.bio[currentLang]}</p>
               <div class="team-spotlight-tags">
@@ -1462,6 +1473,16 @@ function renderAboutTeam() {
     const nextId = activeTeamMemberId === targetId ? null : targetId;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const focusAfterTransition = () => {
+      if (nextId) {
+        const heading = grid.querySelector('.team-member-card.is-expanded .team-spotlight-name');
+        if (heading) heading.focus({ preventScroll: true });
+      } else {
+        const trigger = grid.querySelector(`[data-team-id="${targetId}"]`);
+        if (trigger) trigger.focus({ preventScroll: true });
+      }
+    };
+
     const updateDOM = () => {
       activeTeamMemberId = nextId;
       renderAboutTeam();
@@ -1477,11 +1498,13 @@ function renderAboutTeam() {
     };
 
     if (typeof document.startViewTransition === 'function' && !reduceMotion) {
-      document.startViewTransition(() => {
+      const transition = document.startViewTransition(() => {
         updateDOM();
       });
+      transition.finished.finally(focusAfterTransition);
     } else {
       updateDOM();
+      focusAfterTransition();
     }
   };
 

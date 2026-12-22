@@ -1,6 +1,8 @@
-/home        /index.html      200
-/training    /training.html   200
-/services    /services.html   200
-/about       /about.html      200
-/bulletin    /bulletin.html   200
-/contact     /contact.html    200
+/home           /index.html          200
+/training       /training.html       200
+/services       /services.html       200
+/about          /about.html          200
+/industry-news  /industry-news.html  200
+/bulletin       /industry-news.html  301!
+/bulletin.html  /industry-news.html  301!
+/contact        /contact.html        200

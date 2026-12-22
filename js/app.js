@@ -1,5 +1,5 @@
 import { I18N } from './i18n.js';
-import { TRAINING_CATALOGUE_2026, CORE_PILLARS, HERO_STANDARDS, COURSES, SERVICES, PDCA_ROADMAP, BULLETINS, TEAM_MEMBERS, FAQS } from './data.js';
+import { TRAINING_CATALOGUE_2026, CORE_PILLARS, HERO_STANDARDS, COURSES, SERVICES, PDCA_ROADMAP, TEAM_MEMBERS, FAQS } from './data.js';
 
 const STORAGE_LANG_KEY = 'cs_lang';
 const STORAGE_THEME_KEY = 'color-scheme';
@@ -13,39 +13,8 @@ let activeSort = 'default';
 let activeViewMode = 'cards';
 let searchQuery = '';
 let activePdcaIndex = 0;
-let activeBulletinCategory = 'all';
-let activeBulletinTopic = getInitialBulletinTopic();
-let activeBulletinCatalogCat = getInitialBulletinCatalogCat();
-let activeBulletinCourse = getInitialBulletinCourse();
 let activeTeamMemberId = null;
 let activeModalCourseId = null;
-
-function getInitialBulletinTopic() {
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get('topic') || '';
-  } catch {
-    return '';
-  }
-}
-
-function getInitialBulletinCatalogCat() {
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get('category') || '';
-  } catch {
-    return '';
-  }
-}
-
-function getInitialBulletinCourse() {
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get('course') || '';
-  } catch {
-    return '';
-  }
-}
 
 function getInitialLang() {
   try {
@@ -958,9 +927,6 @@ function renderCourseCardHtml(c, cat, sub, showCategoryTag = false) {
           </span>
         </div>
         <div class="catalog-index-cta-col">
-          <a href="bulletin.html?topic=${encodeURIComponent(cat.topicId)}&amp;category=${encodeURIComponent(cat.id)}&amp;course=${encodeURIComponent(c.title)}#bulletin-updates" class="btn btn-secondary btn-sm">
-            ${t('training.bulletinBtn')}
-          </a>
           <a href="contact.html?course=${encodeURIComponent(c.title)}#corporate-enquiry-form" class="btn btn-primary btn-sm">
             ${t('training.bookBtn')} →
           </a>
@@ -1021,9 +987,6 @@ function renderCourseCardHtml(c, cat, sub, showCategoryTag = false) {
           <span>${highlightQuery(sub.title[currentLang], searchQuery)}</span>
         </button>
         <div class="catalog-card-actions">
-          <a href="bulletin.html?topic=${encodeURIComponent(cat.topicId)}&amp;category=${encodeURIComponent(cat.id)}&amp;course=${encodeURIComponent(c.title)}#bulletin-updates" class="catalog-card-bulletin-link">
-            <span>${t('training.bulletinBtn')}</span>
-          </a>
           <a href="contact.html?course=${encodeURIComponent(c.title)}#corporate-enquiry-form" class="catalog-card-cta">
             <span>${t('training.bookBtn')}</span>
             <span aria-hidden="true">→</span>
@@ -1186,9 +1149,6 @@ function renderTrainingCatalog() {
             <div class="catalog-showcase-actions">
               <a href="contact.html?course=${encodeURIComponent(cat.title.en)}#corporate-enquiry-form" class="btn btn-primary btn-sm">
                 ${t('training.inquireCatBtn')} →
-              </a>
-              <a href="bulletin.html?topic=${encodeURIComponent(cat.topicId)}&amp;category=${encodeURIComponent(cat.id)}#bulletin-updates" class="btn btn-ghost-light btn-sm">
-                ${t('training.bulletinBtn')}
               </a>
             </div>
           </div>
@@ -1556,9 +1516,12 @@ function initContactForm() {
   const prefillCourse = params.get('course');
 
   if (stdSelect && prefillCourse) {
+    const normalizedPrefill = prefillCourse.trim().toLowerCase();
     let matched = false;
     for (const opt of stdSelect.options) {
-      if (opt.value === prefillCourse || prefillCourse.includes(opt.value)) {
+      if (!opt.value) continue;
+      const optVal = opt.value.trim().toLowerCase();
+      if (optVal === normalizedPrefill || normalizedPrefill.includes(optVal) || optVal.includes(normalizedPrefill)) {
         opt.selected = true;
         matched = true;
         break;
@@ -1570,6 +1533,15 @@ function initContactForm() {
       customOpt.textContent = prefillCourse;
       customOpt.selected = true;
       stdSelect.appendChild(customOpt);
+    }
+
+    // Auto-select matching inquiry type radio when deep-linked from consultancy or CSR
+    if (/consultancy|digitalization|gdpmd|smeta/i.test(prefillCourse)) {
+      const radio = form.querySelector('input[name="enquiry_type"][value="consultancy-digitalization"]');
+      if (radio) radio.checked = true;
+    } else if (/csr|universit/i.test(prefillCourse)) {
+      const radio = form.querySelector('input[name="enquiry_type"][value="csr-university-workshop"]');
+      if (radio) radio.checked = true;
     }
   }
 
@@ -1684,12 +1656,14 @@ function initContactForm() {
   );
 
   const successBox = document.getElementById('form-success-panel');
+  const errorBox = document.getElementById('form-error-panel');
   const successText = document.getElementById('form-success-text');
   const resetSuccessBtn = document.getElementById('form-new-enquiry-btn');
   const submitBtn = document.getElementById('enquiry-submit-btn');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (errorBox) errorBox.hidden = true;
     if (!form.checkValidity()) {
       const firstInvalid = form.querySelector(':invalid');
       if (firstInvalid) firstInvalid.focus();
@@ -1703,14 +1677,34 @@ function initContactForm() {
     }
 
     const formData = new FormData(form);
+    const isLocalPreview =
+      window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    let delivered = false;
     try {
-      await fetch('/', {
+      const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(formData).toString()
       });
+      delivered = res.ok || isLocalPreview;
     } catch {
+      delivered = isLocalPreview;
+    }
 
+    if (!delivered) {
+      if (errorBox) {
+        errorBox.hidden = false;
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      announcer.textContent = t('contact.errorTitle');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t('contact.submitBtn');
+      }
+      return;
     }
 
     const refId = `CS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -1740,264 +1734,12 @@ function initContactForm() {
   }
 }
 
-function findTopicDetails(topicId) {
-  if (!topicId) return null;
-  for (const pillar of CORE_PILLARS) {
-    const found = pillar.items.find((it) => it.topicId === topicId);
-    if (found) {
-      return { pillar, item: found };
-    }
-  }
-  return null;
-}
-
-function renderBulletins() {
-  const grid = document.getElementById('bulletin-cards-grid');
-  const pillsWrap = document.getElementById('bulletin-filter-pills');
-  const catSelect = document.getElementById('bulletin-cat-select');
-  const spotlightWrap = document.getElementById('bulletin-active-spotlight');
-  const countEl = document.getElementById('bulletin-results-count');
-
-  renderTrainingTracksDirectory('bulletin-tracks-directory');
-
-  // Allow clicking the 17 training tracks right on bulletin.html to filter smoothly without full reload
-  document.querySelectorAll('#bulletin-tracks-directory [data-bulletin-topic-link]').forEach((a) => {
-    if (!a.dataset.bound) {
-      a.dataset.bound = 'true';
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        activeBulletinTopic = a.dataset.bulletinTopicLink;
-        activeBulletinCatalogCat = '';
-        activeBulletinCourse = '';
-        renderBulletins();
-        document.getElementById('bulletin-updates')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-  });
-
-  if (!grid) return;
-
-  if (pillsWrap) {
-    const categories = [
-      { id: 'all', label: t('bulletin.filterAll') },
-      { id: 'consultancy', label: t('bulletin.filterConsultancy') },
-      { id: 'digitalization', label: t('bulletin.filterDigitalization') },
-      { id: 'training', label: t('bulletin.filterTraining') },
-      { id: 'csr', label: t('bulletin.filterCsr') }
-    ];
-
-    pillsWrap.innerHTML = categories
-      .map((cat) => {
-        const isActive =
-          !activeBulletinTopic &&
-          !activeBulletinCatalogCat &&
-          !activeBulletinCourse &&
-          cat.id === activeBulletinCategory;
-        return `
-        <button type="button"
-                class="catalog-cat-tab ${isActive ? 'is-active' : ''}"
-                data-bulletin-cat="${cat.id}"
-                aria-pressed="${isActive ? 'true' : 'false'}">
-          <span>${cat.label}</span>
-        </button>
-      `;
-      })
-      .join('');
-
-    pillsWrap.querySelectorAll('[data-bulletin-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeBulletinTopic = '';
-        activeBulletinCatalogCat = '';
-        activeBulletinCourse = '';
-        activeBulletinCategory = btn.dataset.bulletinCat;
-        renderBulletins();
-      });
-    });
-  }
-
-  if (catSelect) {
-    catSelect.innerHTML = [
-      `<option value="">${currentLang === 'ms' ? 'Semua Kategori Latihan' : 'All Training Categories'}</option>`,
-      ...TRAINING_CATALOGUE_2026.map(
-        (cat) =>
-          `<option value="${cat.id}" ${activeBulletinCatalogCat === cat.id ? 'selected' : ''}>${cat.num}. ${escapeHtml(cat.shortTitle[currentLang])} (${cat.totalListings})</option>`
-      )
-    ].join('');
-
-    if (!catSelect.dataset.bound) {
-      catSelect.dataset.bound = 'true';
-      catSelect.addEventListener('change', (e) => {
-        activeBulletinCatalogCat = e.target.value;
-        activeBulletinTopic = '';
-        activeBulletinCourse = '';
-        activeBulletinCategory = activeBulletinCatalogCat ? 'training' : 'all';
-        renderBulletins();
-      });
-    }
-  }
-
-  const topicDetails = findTopicDetails(activeBulletinTopic);
-  const catalogCatObj =
-    TRAINING_CATALOGUE_2026.find((c) => c.id === activeBulletinCatalogCat) ||
-    (activeBulletinTopic ? TRAINING_CATALOGUE_2026.find((c) => c.topicId === activeBulletinTopic) : null);
-
-  // Render Live Course / Category / Topic Bulletin Spotlight Card when deep-linked
-  if (spotlightWrap) {
-    if (activeBulletinCourse || catalogCatObj || topicDetails) {
-      const matchedCat = catalogCatObj || TRAINING_CATALOGUE_2026[0];
-      let matchedCourseObj = null;
-      let matchedSubObj = null;
-      if (activeBulletinCourse) {
-        for (const cat of TRAINING_CATALOGUE_2026) {
-          for (const sub of cat.subcategories) {
-            const found = sub.courses.find(
-              (cr) => cr.title.toLowerCase() === activeBulletinCourse.toLowerCase()
-            );
-            if (found) {
-              matchedCourseObj = found;
-              matchedSubObj = sub;
-              break;
-            }
-          }
-          if (matchedCourseObj) break;
-        }
-      }
-
-      const previewCourses = matchedCat.subcategories.flatMap((s) => s.courses).slice(0, 6);
-
-      spotlightWrap.hidden = false;
-      spotlightWrap.innerHTML = `
-        <article class="catalog-category-block" style="margin-block-end:2rem;">
-          <header class="catalog-category-showcase">
-            <span class="catalog-category-watermark" aria-hidden="true">${matchedCat ? '0' + matchedCat.num : '26'}</span>
-            <div class="catalog-category-showcase-main">
-              <span class="catalog-showcase-eyebrow">
-                LIVE BULLETIN UPDATE • ${
-                  matchedCourseObj
-                    ? `${matchedCat.code}-${String(matchedCourseObj.no).padStart(2, '0')} • ${matchedSubObj.title[currentLang]}`
-                    : topicDetails
-                      ? topicDetails.item.title[currentLang]
-                      : matchedCat.title[currentLang]
-                }
-              </span>
-              <h3 class="catalog-category-title">
-                ${escapeHtml(
-                  matchedCourseObj
-                    ? matchedCourseObj.title
-                    : topicDetails
-                      ? `${topicDetails.item.title[currentLang]} — 2026 Cohort & Programme Bulletin`
-                      : `${matchedCat.title[currentLang]} — 2026 Cohort Bulletin`
-                )}
-              </h3>
-              <p class="catalog-category-tagline">
-                ${
-                  matchedCourseObj
-                    ? `Duration: ${matchedCourseObj.duration} • HRD Corp Claimable (SBL-Khas) • Available for In-House Corporate Cohorts, KL/Penang/JB Workshops & University CSR Collaborations.${matchedCourseObj.scope ? ' Scope: ' + matchedCourseObj.scope : ''}`
-                    : matchedCat.tagline[currentLang]
-                }
-              </p>
-              <div class="catalog-showcase-subchips">
-                ${previewCourses
-                  .map(
-                    (pc) => `
-                  <a href="bulletin.html?topic=${encodeURIComponent(matchedCat.topicId)}&amp;category=${encodeURIComponent(matchedCat.id)}&amp;course=${encodeURIComponent(pc.title)}#bulletin-updates"
-                     class="catalog-header-subchip ${matchedCourseObj?.title === pc.title ? 'is-active' : ''}">
-                    <span>${escapeHtml(pc.title)}</span>
-                    <span class="catalog-header-subchip-cnt">${escapeHtml(pc.duration)}</span>
-                  </a>
-                `
-                  )
-                  .join('')}
-              </div>
-            </div>
-            <div class="catalog-category-badges">
-              <div class="catalog-showcase-actions">
-                <a href="contact.html?course=${encodeURIComponent(
-                  matchedCourseObj
-                    ? matchedCourseObj.title
-                    : topicDetails
-                      ? topicDetails.item.title.en
-                      : matchedCat.title.en
-                )}#corporate-enquiry-form" class="btn btn-primary btn-sm">
-                  ${t('training.bookBtn')} →
-                </a>
-                <a href="training.html?category=${encodeURIComponent(matchedCat.id)}" class="btn btn-ghost-light btn-sm">
-                  View All ${matchedCat.totalListings} Courses in Catalogue →
-                </a>
-              </div>
-            </div>
-          </header>
-        </article>
-      `;
-    } else {
-      spotlightWrap.hidden = true;
-      spotlightWrap.innerHTML = '';
-    }
-  }
-
-  const filtered = BULLETINS.filter((item) => {
-    if (activeBulletinCatalogCat) {
-      return item.catalogCategoryId === activeBulletinCatalogCat;
-    }
-    if (topicDetails) {
-      return Array.isArray(item.topics) && item.topics.includes(activeBulletinTopic);
-    }
-    return activeBulletinCategory === 'all' || item.category === activeBulletinCategory;
-  });
-
-  const displayList = filtered.length ? filtered : BULLETINS;
-
-  if (countEl) {
-    if (activeBulletinCourse || topicDetails || activeBulletinCatalogCat) {
-      const activeLabel =
-        activeBulletinCourse ||
-        (topicDetails ? topicDetails.item.title[currentLang] : catalogCatObj?.title[currentLang] || '');
-      countEl.innerHTML = `
-        <strong>${t('bulletin.topicActivePrefix')} ${escapeHtml(activeLabel)}</strong>
-        <button type="button" id="clear-topic-filter-btn" class="catalog-quick-reset-btn" style="margin-inline-start:0.65rem;">
-          ${t('bulletin.topicClearBtn')}
-        </button>
-      `;
-      document.getElementById('clear-topic-filter-btn')?.addEventListener('click', () => {
-        activeBulletinTopic = '';
-        activeBulletinCatalogCat = '';
-        activeBulletinCourse = '';
-        activeBulletinCategory = 'all';
-        renderBulletins();
-      });
-    } else {
-      countEl.textContent = `${displayList.length} ${t('bulletin.countLabel')}`;
-    }
-  }
-
-  grid.innerHTML = displayList
-    .map(
-      (item) => `
-      <article class="service-card">
-        <div class="course-card-top">
-          <span class="badge">${item.categoryLabel[currentLang]}</span>
-          <span class="pillar-code">${item.date[currentLang]}</span>
-        </div>
-        <h3>${item.title[currentLang]}</h3>
-        <span class="badge badge-hrd">${topicDetails ? topicDetails.item.title[currentLang] : item.highlightBadge[currentLang]}</span>
-        <p>${item.summary[currentLang]}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;padding-block-start:0.75rem;border-block-start:1px solid var(--border-subtle);margin-block-start:auto;">
-          <a href="${item.ctaHref}" class="btn btn-secondary btn-sm">${item.ctaText[currentLang]} →</a>
-          <a href="contact.html?course=${encodeURIComponent(item.title.en)}#corporate-enquiry-form" class="btn btn-primary btn-sm">${t('training.bookBtn')} →</a>
-        </div>
-      </article>
-    `
-    )
-    .join('');
-}
-
 function renderDynamicSections() {
   renderHeroSelector();
   renderHomePillars();
   renderHomeMethodology();
   renderHomeCalendar();
   initReadinessEstimator();
-  renderBulletins();
   renderTrainingFilters();
   renderTrainingCatalog();
   renderServicesSection();

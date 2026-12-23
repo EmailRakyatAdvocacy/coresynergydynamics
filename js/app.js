@@ -503,8 +503,8 @@ function initReadinessEstimator() {
     if (outTimeline) {
       outTimeline.textContent =
         currentLang === 'ms'
-          ? `Fasa 1–4 (${total}–${total + 1} Peringkat Pelaksanaan • Termasuk Latihan HRD Corp & Pra-Audit)`
-          : `Phases 1–4 (${total}–${total + 1} Implementation Stages • Includes HRD Corp Training & Mock Audit)`;
+          ? `Fasa 1–4 (${total}–${total + 1} Peringkat Pelaksanaan • Termasuk Latihan Korporat & Pra-Audit)`
+          : `Phases 1–4 (${total}–${total + 1} Implementation Stages • Includes Corporate Training & Mock Audit)`;
     }
     if (outCourses) {
       const list = courseMap[std]?.[currentLang] || [];
@@ -1110,7 +1110,7 @@ function renderTrainingCatalog() {
           <div class="catalog-category-showcase-main">
             <span class="catalog-showcase-eyebrow">SORTED VIEW • ${escapeHtml(sortTitleMap[activeSort] || '')}</span>
             <h2 class="catalog-category-title">${totalMatched} ${t('training.listingsWord')}</h2>
-            <p class="catalog-category-tagline">PEOPLE.PROCESSES.PROGRESS. • HRD Corp Claimable Corporate Training</p>
+            <p class="catalog-category-tagline">PEOPLE · PROCESSES · PROGRESS • Corporate & In-House Training</p>
           </div>
         </header>
         <ol class="${activeViewMode === 'compact' ? 'catalog-index-list' : 'catalog-bento-courses-grid'}">

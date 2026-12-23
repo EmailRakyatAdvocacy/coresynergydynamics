@@ -462,11 +462,11 @@ export const CORE_PILLARS = [
     id: 'training-services',
     roman: 'III',
     code: 'III. TRAINING SERVICES',
-    badge: { en: '133 Courses • HRD Corp', ms: '133 Kursus • HRD Corp' },
+    badge: { en: '133 Courses • 7 Categories', ms: '133 Kursus • 7 Kategori' },
     title: { en: 'TRAINING SERVICES', ms: 'PERKHIDMATAN LATIHAN' },
     summary: {
-      en: '133 HRD Corp claimable corporate training courses across 7 specialized categories (2026 Edition)—aligned directly with our Training Catalogue.',
-      ms: '133 kursus latihan korporat layak HRD Corp merentasi 7 kategori khusus (Edisi 2026)—diselaraskan terus dengan Katalog Latihan kami.'
+      en: '133 corporate training courses across 7 specialized categories (2026 Edition)—aligned directly with our Training Catalogue.',
+      ms: '133 kursus latihan korporat merentasi 7 kategori khusus (Edisi 2026)—diselaraskan terus dengan Katalog Latihan kami.'
     },
     items: [
       {
@@ -515,8 +515,8 @@ export const HERO_STANDARDS = [
       ms: 'Perkemas aliran kerja operasi, kurangkan ketidakakuran, dan capai pensijilan QMS sedia audit SIRIM.'
     },
     outcome: {
-      en: '4-Phase Certification Track • HRD Corp Claimable',
-      ms: 'Laluan Pensijilan 4-Fasa • Boleh Dituntut HRD Corp'
+      en: '4-Phase Certification Track • In-House & Corporate',
+      ms: 'Laluan Pensijilan 4-Fasa • Dalaman & Korporat'
     },
     targetCategory: 'iso-9001'
   },
@@ -1329,8 +1329,8 @@ export const PDCA_ROADMAP = [
       ms: 'Pasukan dalaman anda melengkapkan bengkel kesedaran dan pelaksana bertauliah sementara kami membangunkan SOP ringkas, pelan rawatan risiko, dan kawalan teknikal.'
     },
     deliverables: {
-      en: ['HRD Corp Accredited Workshops', 'SOPs & Control Policies', 'Risk Register & SoA'],
-      ms: ['Bengkel Bertauliah HRD Corp', 'SOP & Polisi Kawalan', 'Daftar Risiko & SoA']
+      en: ['Practitioner-Led Workshops', 'SOPs & Control Policies', 'Risk Register & SoA'],
+      ms: ['Bengkel Kendalian Pengamal', 'SOP & Polisi Kawalan', 'Daftar Risiko & SoA']
     }
   },
   {
@@ -1728,8 +1728,8 @@ export const FAQS = [
       ms: 'Bolehkah kami membeli kursus terus secara dalam talian atau melalui borang pertanyaan?'
     },
     a: {
-      en: 'Direct online e-commerce checkout is in planning for future rollout. Currently, all corporate employee cohorts, management workshops, consultancy engagements, and CSR university programs are scheduled through our quick Corporate Inquiry Form—with quotations and HRD Corp SBL-Khas documentation sent within 4 business hours.',
-      ms: 'Pembelian dalam talian secara terus sedang dalam perancangan masa hadapan. Buat masa ini, semua kohort pekerja korporat, bengkel pengurusan, perundingan, dan program CSR universiti ditempah melalui Borang Pertanyaan kami—dengan sebut harga dan dokumentasi HRD Corp SBL-Khas dihantar dalam 4 jam bekerja.'
+      en: 'Direct online e-commerce checkout is in planning for future rollout. Currently, all corporate employee cohorts, management workshops, consultancy engagements, and CSR university programs are scheduled through our quick Corporate Inquiry Form—with tailored quotations and course outlines sent within 4 business hours.',
+      ms: 'Pembelian dalam talian secara terus sedang dalam perancangan masa hadapan. Buat masa ini, semua kohort pekerja korporat, bengkel pengurusan, perundingan, dan program CSR universiti ditempah melalui Borang Pertanyaan kami—dengan sebut harga khusus dan rangka kursus dihantar dalam 4 jam bekerja.'
     }
   },
   {
